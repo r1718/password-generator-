@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batman Password Generator | Gotham Security</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Animated background bats -->
+  <div class="bg-bats" id="bgBats"></div>
+
+  <!-- City skyline -->
+  <div class="skyline"></div>
+
+  <!-- Bat-Signal overlay -->
+  <div class="bat-signal" id="batSignal"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="bat-logo">
+        <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" class="batman-svg">
+          <path d="M100 15 C80 15, 60 25, 45 20 C30 15, 10 30, 5 50 C15 45, 25 48, 35 55
+                   C42 60, 48 70, 55 65 C62 60, 70 62, 100 65
+                   C130 62, 138 60, 145 65 C152 70, 158 60, 165 55
+                   C175 48, 185 45, 195 50 C190 30, 170 15, 155 20
+                   C140 25, 120 15, 100 15Z" fill="#FFD700"/>
+          <ellipse cx="100" cy="45" rx="18" ry="12" fill="#1a1a1a"/>
+          <circle cx="78" cy="38" r="5" fill="#1a1a1a"/>
+          <circle cx="122" cy="38" r="5" fill="#1a1a1a"/>
+        </svg>
+      </div>
+      <h1 class="title">GOTHAM <span>SECURITY</span></h1>
+      <p class="subtitle">// Cryptographic Password Fortress — Powered by the Dark Knight //</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="generator">
+        <span class="tab-icon">⚡</span> Generator
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <span class="tab-icon">📜</span> History
+      </button>
+      <button class="tab-btn" data-tab="terminal">
+        <span class="tab-icon">💻</span> Terminal
+      </button>
+    </nav>
+
+    <!-- ===== TAB: GENERATOR ===== -->
+    <section class="tab-content active" id="tab-generator">
+      <div class="card generator-card">
+        <div class="card-header">
+          <span class="card-icon">🔐</span>
+          <h2>Password Configuration</h2>
+        </div>
+
+        <!-- Password Length -->
+        <div class="form-group">
+          <label for="lengthRange">
+            Password Length: <span id="lengthDisplay" class="highlight">16</span>
+          </label>
+          <div class="slider-wrapper">
+            <input type="range" id="lengthRange" min="4" max="128" value="16" />
+            <div class="slider-markers">
+              <span>4</span><span>32</span><span>64</span><span>96</span><span>128</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Types -->
+        <div class="form-group">
+          <label>Character Types</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkUpper" checked />
+              <span class="checkmark"></span>
+              <span class="chk-label">Uppercase <code>A–Z</code></span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkLower" checked />
+              <span class="checkmark"></span>
+              <span class="chk-label">Lowercase <code>a–z</code></span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkDigits" checked />
+              <span class="checkmark"></span>
+              <span class="chk-label">Digits <code>0–9</code></span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkSymbols" checked />
+              <span class="checkmark"></span>
+              <span class="chk-label">Symbols <code>!@#$…</code></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Extra Options -->
+        <div class="form-group">
+          <label>Security Options</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkExcludeSimilar" />
+              <span class="checkmark"></span>
+              <span class="chk-label">Exclude Similar <code>O0lI1</code></span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkPassphrase" />
+              <span class="checkmark"></span>
+              <span class="chk-label">Passphrase Mode</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Count -->
+        <div class="form-group">
+          <label for="countInput">Generate Count: <span id="countDisplay" class="highlight">1</span></label>
+          <input type="range" id="countInput" min="1" max="10" value="1" />
+        </div>
+
+        <!-- Exclude custom chars -->
+        <div class="form-group">
+          <label for="excludeInput">Custom Exclusions <span class="dim">(type chars to exclude)</span></label>
+          <input type="text" id="excludeInput" class="text-input" placeholder='e.g.  " & < >' maxlength="30"/>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnGenerate">
+            <span>⚡ Generate</span>
+          </button>
+          <button class="btn btn-secondary" id="btnClear">
+            <span>✕ Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Output Card -->
+      <div class="card output-card" id="outputCard">
+        <div class="card-header">
+          <span class="card-icon">🦇</span>
+          <h2>Generated Passwords</h2>
+        </div>
+
+        <div id="passwordOutputArea"></div>
+
+        <!-- Export Buttons -->
+        <div class="btn-group export-btns" id="exportBtns" style="display:none">
+          <button class="btn btn-outline" id="btnExportTxt">⬇ Export TXT</button>
+          <button class="btn btn-outline" id="btnExportCsv">⬇ Export CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: HISTORY ===== -->
+    <section class="tab-content" id="tab-history">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📜</span>
+          <h2>Password History</h2>
+          <button class="btn btn-danger btn-sm" id="btnClearHistory">Clear All</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-msg">No passwords generated yet, Dark Knight.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: TERMINAL ===== -->
+    <section class="tab-content" id="tab-terminal">
+      <div class="card terminal-card">
+        <div class="terminal-titlebar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">gotham-shell — bash</span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="terminal-line"><span class="prompt">gotham@batcave:~$</span> <span class="cmd">./password_generator --help</span></div>
+          <div class="terminal-line output">Gotham Security Password Generator v2.0</div>
+          <div class="terminal-line output">Type <span class="highlight-text">help</span> for commands, <span class="highlight-text">generate</span> to make a password.</div>
+          <div class="terminal-line output dim">──────────────────────────────────────────</div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="prompt">gotham@batcave:~$</span>
+          <input type="text" id="terminalInput" class="terminal-input" placeholder="type a command..." autocomplete="off" spellcheck="false"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>🦇 Gotham Security — <span class="highlight">Cryptographically Secure</span> using Web Crypto API &nbsp;|&nbsp; Dark Knight Edition</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="generator.js"></script>
+  <script src="ui.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>
